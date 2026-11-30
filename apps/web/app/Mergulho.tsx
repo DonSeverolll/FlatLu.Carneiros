@@ -168,6 +168,10 @@ export default function Mergulho({ nav, espacos, resumo }: Props) {
         </div>
 
         <div className="mergulho-cartoes">
+          <div aria-hidden="true" className={rolou ? 'mergulho-dica some' : 'mergulho-dica'}>
+            <i />
+            Role para mergulhar
+          </div>
           <a className="mergulho-cartao reserva" href="#reserva">
             <strong>
               {espacos}
@@ -178,10 +182,6 @@ export default function Mergulho({ nav, espacos, resumo }: Props) {
           </a>
         </div>
 
-        <div aria-hidden="true" className={rolou ? 'mergulho-dica some' : 'mergulho-dica'}>
-          <i />
-          Role para mergulhar
-        </div>
         <p className="mergulho-nota">Imagens ilustrativas</p>
       </div>
     </section>

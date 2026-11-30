@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-/** Marca na sessão: a casa é construída só na primeira visita da sessão. */
-const CHAVE = 'apt-abertura';
 /** Tempo da animação da casa (ver `.casa-*` em globals.css). */
 const MINIMO_MS = 2600;
 /** Se as fotos demorarem, o site abre assim mesmo. */
@@ -13,13 +11,13 @@ let limpezaPendente: number | undefined;
 
 /**
  * Roda antes da página aparecer (no HTML, antes da tela de abertura): liga a
- * abertura só na primeira visita da sessão e se o aparelho não pede menos
- * movimento. Sem JavaScript, a abertura nem aparece e o site abre direto.
+ * abertura em toda entrada na página inicial — ela cobre o tempo de as fotos
+ * do mergulho chegarem —, a menos que o aparelho peça menos movimento. Sem JavaScript, a abertura nem aparece e o site abre direto.
  * Também marca `assinar`: os textos que se escrevem sozinhos (Assinatura.tsx)
  * ficam escondidos até começar a escrita, sem piscar; se o React não
  * assumir em 8 s, eles voltam a aparecer normais.
  */
-export const SCRIPT_ABERTURA = `(function(){try{var h=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('assinar');setTimeout(function(){h.classList.remove('assinar')},8000);if(sessionStorage.getItem('${CHAVE}'))return;h.classList.add('abertura')}catch(e){}})()`;
+export const SCRIPT_ABERTURA = `(function(){try{var h=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('assinar');setTimeout(function(){h.classList.remove('assinar')},8000);h.classList.add('abertura')}catch(e){}})()`;
 
 /**
  * Tela de abertura da página inicial: uma casa de praia sendo construída na
@@ -78,11 +76,6 @@ export default function Abertura({ imagens }: { imagens: string[] }) {
       const sair = () => {
         if (saiu) return;
         saiu = true;
-        try {
-          sessionStorage.setItem(CHAVE, '1');
-        } catch {
-          /* aba anônima sem armazenamento: só repete a abertura */
-        }
         html.classList.add('abertura-saindo');
         revelar();
         relogios.push(window.setTimeout(() => html.classList.remove('abertura', 'abertura-saindo'), 700));

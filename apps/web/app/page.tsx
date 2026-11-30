@@ -17,8 +17,14 @@ import { FOTOS_MERGULHO, urlFoto } from '@/lib/mergulho';
 
 export const dynamic = 'force-dynamic';
 
-/** Fotos que a casa da abertura espera antes de sair (as do mergulho, em 512 px). */
-const FOTOS_ABERTURA = FOTOS_MERGULHO.map((f) => urlFoto(f, 512));
+/**
+ * Fotos que a casa da abertura espera antes de sair: todas as do mergulho em
+ * 512 px e as duas primeiras em 1024 px, para a primeira tela já abrir nítida.
+ */
+const FOTOS_ABERTURA = [
+  ...FOTOS_MERGULHO.map((f) => urlFoto(f, 512)),
+  ...FOTOS_MERGULHO.slice(0, 2).map((f) => urlFoto(f, 1024))
+];
 
 /**
  * A vitrine é um Server Component: o calendário das três unidades vem direto da
