@@ -2,6 +2,7 @@
 
 import { FormEvent, useMemo, useState } from 'react';
 import Link from 'next/link';
+import AirbnbPanel from './AirbnbPanel';
 import RatePanel from './RatePanel';
 import { api, messageFor } from '@/lib/api';
 
@@ -229,6 +230,8 @@ export default function AdminDashboard({
           </p>
         </form>
       </div>
+
+      <AirbnbPanel key={`airbnb-${unit.slug}`} propertyId={unit.id} unitName={unit.shortName} />
 
       <RatePanel key={unit.slug} propertyId={unit.id} unitName={unit.shortName} />
 

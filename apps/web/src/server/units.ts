@@ -1,6 +1,7 @@
 import { query } from './db';
 import { addDaysIso, todayIso } from './dates';
 import { releaseExpiredHolds } from './inventory';
+import { agendarSincronizacao } from './calendario/airbnb';
 import { type PropertyRow, publicProperty } from './property';
 
 /**
@@ -148,6 +149,8 @@ const FALLBACK_COLOR = '#1F3A5F';
  */
 export async function unitCalendar(range?: { from?: string; to?: string }): Promise<UnitCalendar> {
   await releaseExpiredHolds();
+  // Airbnb com mais de 15 min: relê depois da resposta, sem segurar a página.
+  agendarSincronizacao();
 
   const units = await listUnits();
   if (!units.length) {

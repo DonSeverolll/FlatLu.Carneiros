@@ -175,6 +175,9 @@ export async function releaseBlock(blockId: string, adminId: string, reason: str
   if (!bloqueio) throw notFound('BLOCK_NOT_FOUND');
   if (!bloqueio.active) throw conflict('BLOCK_ALREADY_RELEASED');
 
+  // Vem do Airbnb: some sozinho quando liberado lá; liberar aqui voltaria na próxima leitura.
+  if (bloqueio.source === 'AIRBNB') throw conflict('BLOCK_FROM_AIRBNB');
+
   if (!RELEASE_SOURCES.includes(bloqueio.source as (typeof RELEASE_SOURCES)[number])) {
     // Bloqueio de reserva é consequência, não causa: some quando a reserva é
     // cancelada. Liberar aqui deixaria a reserva viva sobre uma data vendável.

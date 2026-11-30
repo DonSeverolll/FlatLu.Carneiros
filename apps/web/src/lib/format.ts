@@ -125,7 +125,8 @@ export const BLOCK_SOURCE: Record<string, { label: string; tone: 'good' | 'warn'
   RESERVATION: { label: 'Reserva', tone: 'good' },
   MAINTENANCE: { label: 'Manutenção', tone: 'warn' },
   CLEANING: { label: 'Limpeza', tone: '' },
-  OWNER_USE: { label: 'Uso do proprietário', tone: '' }
+  OWNER_USE: { label: 'Uso do proprietário', tone: '' },
+  AIRBNB: { label: 'Airbnb', tone: 'warn' }
 };
 
 /**
@@ -163,7 +164,11 @@ export const AUDIT_LABEL: Record<string, string> = {
   SEO_PASSO_FEITO: 'Passo de SEO marcado como feito',
   SEO_PASSO_DESFEITO: 'Passo de SEO desmarcado',
   GOOGLE_VISITA: 'Robô do Google visitou uma página',
-  ACESSOS_ALTERADOS: 'Acessos ao painel alterados'
+  ACESSOS_ALTERADOS: 'Acessos ao painel alterados',
+  AIRBNB_CONECTADO: 'Calendário do Airbnb conectado',
+  AIRBNB_DESCONECTADO: 'Calendário do Airbnb desconectado',
+  AIRBNB_LINK_TROCADO: 'Link do calendário para o Airbnb trocado',
+  AIRBNB_CONFLITO: 'Datas vendidas no site e no Airbnb'
 };
 
 /** Eventos que merecem destaque visual no log. */
