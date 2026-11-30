@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 /** Marca na sessão: a casa é construída só na primeira visita da sessão. */
 const CHAVE = 'apt-abertura';
 /** Tempo da animação da casa (ver `.casa-*` em globals.css). */
 const MINIMO_MS = 2600;
-/** Se a foto demorar, o site abre assim mesmo. */
-const MAXIMO_MS = 6000;
+/** Se as fotos demorarem, o site abre assim mesmo. */
+const MAXIMO_MS = 7000;
 /** Remoção adiada das classes: o React em desenvolvimento desmonta e remonta na hora. */
 let limpezaPendente: number | undefined;
 
@@ -22,12 +22,16 @@ let limpezaPendente: number | undefined;
 export const SCRIPT_ABERTURA = `(function(){try{var h=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('assinar');setTimeout(function(){h.classList.remove('assinar')},8000);if(sessionStorage.getItem('${CHAVE}'))return;h.classList.add('abertura')}catch(e){}})()`;
 
 /**
- * Tela de abertura da página inicial: uma casa sendo construída na janela
- * inteira enquanto a foto principal carrega. Depois, a tela some e a foto e
+ * Tela de abertura da página inicial: uma casa de praia sendo construída na
+ * janela inteira enquanto as fotos do mergulho carregam (a linha embaixo
+ * enche conforme chegam). Depois, a tela some e a foto e
  * cada parte da página aparecem com uma revelação em gradiente, de cima para
  * baixo — as de mais abaixo, quando chegam na tela.
  */
-export default function Abertura({ imagem }: { imagem: string }) {
+export default function Abertura({ imagens }: { imagens: string[] }) {
+  const [prontas, setProntas] = useState(0);
+  const chave = imagens.join('|');
+
   useEffect(() => {
     const html = document.documentElement;
     window.clearTimeout(limpezaPendente);
@@ -87,10 +91,19 @@ export default function Abertura({ imagem }: { imagem: string }) {
         const falta = MINIMO_MS - (performance.now() - inicio);
         relogios.push(window.setTimeout(sair, Math.max(0, falta)));
       };
-      const foto = new Image();
-      foto.onload = quandoPronta;
-      foto.onerror = quandoPronta;
-      foto.src = imagem;
+      // As mesmas URLs que o mergulho pede: o navegador baixa uma vez só.
+      let chegaram = 0;
+      const lista = chave.split('|');
+      for (const url of lista) {
+        const foto = new Image();
+        foto.crossOrigin = 'anonymous';
+        foto.onload = foto.onerror = () => {
+          chegaram++;
+          setProntas(chegaram);
+          if (chegaram === lista.length) quandoPronta();
+        };
+        foto.src = url;
+      }
       relogios.push(window.setTimeout(sair, MAXIMO_MS));
     }
 
@@ -104,7 +117,7 @@ export default function Abertura({ imagem }: { imagem: string }) {
       // Saiu da página com a abertura na tela: destrava a rolagem da próxima.
       limpezaPendente = window.setTimeout(() => html.classList.remove('abertura', 'abertura-saindo'), 0);
     };
-  }, [imagem]);
+  }, [chave]);
 
   return (
     <div aria-hidden="true" className="abertura-tela">
@@ -147,6 +160,9 @@ export default function Abertura({ imagem }: { imagem: string }) {
       </svg>
       <p className="abertura-marca">APT CARNEIROS · FLAT &amp; CASA</p>
       <p className="abertura-texto">Preparando sua estadia…</p>
+      <span className="abertura-progresso">
+        <i style={{ transform: `scaleX(${imagens.length ? prontas / imagens.length : 1})` }} />
+      </span>
     </div>
   );
 }
