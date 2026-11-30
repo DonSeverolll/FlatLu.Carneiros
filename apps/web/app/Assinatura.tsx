@@ -17,7 +17,7 @@ type Estado = 'espera' | 'escrevendo' | 'pronta';
  * em SVG com as mesmas letras, que some no fim. Começa quando o texto aparece
  * na tela — na página inicial, depois da abertura com a casa.
  */
-export default function Assinatura({ texto }: { texto: string }) {
+export default function Assinatura({ texto, atrasoMs = 0 }: { texto: string; atrasoMs?: number }) {
   const raiz = useRef<HTMLSpanElement>(null);
   const [estado, setEstado] = useState<Estado | undefined>(undefined);
   const [medidas, setMedidas] = useState<{ base: number[]; cor: string; traco: number } | null>(null);
@@ -45,7 +45,10 @@ export default function Assinatura({ texto }: { texto: string }) {
       setMedidas({ base, cor, traco: tamanho * 5 });
       setEstado('escrevendo');
       const letras = texto.replace(/ /g, '').length;
-      relogio = window.setTimeout(() => setEstado('pronta'), (letras - 1) * ATRASO_POR_LETRA_MS + DURACAO_LETRA_MS + 100);
+      relogio = window.setTimeout(
+        () => setEstado('pronta'),
+        atrasoMs + (letras - 1) * ATRASO_POR_LETRA_MS + DURACAO_LETRA_MS + 100
+      );
     };
 
     const observador = new IntersectionObserver(
@@ -63,7 +66,7 @@ export default function Assinatura({ texto }: { texto: string }) {
       classes.disconnect();
       window.clearTimeout(relogio);
     };
-  }, [texto]);
+  }, [texto, atrasoMs]);
 
   let indice = 0;
   return (
@@ -82,7 +85,7 @@ export default function Assinatura({ texto }: { texto: string }) {
                   y={medidas.base[p] ?? 0}
                 >
                   {Array.from(palavra).map((letra, i) => (
-                    <tspan key={i} style={{ animationDelay: `${indice++ * ATRASO_POR_LETRA_MS}ms` }}>
+                    <tspan key={i} style={{ animationDelay: `${atrasoMs + indice++ * ATRASO_POR_LETRA_MS}ms` }}>
                       {letra}
                     </tspan>
                   ))}

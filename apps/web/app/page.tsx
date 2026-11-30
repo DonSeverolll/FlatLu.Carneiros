@@ -5,7 +5,7 @@ import CatalogoEspacos from './CatalogoEspacos';
 import JsonLd from './JsonLd';
 import { Perguntas, SiteFooter } from './SiteChrome';
 import Abertura, { SCRIPT_ABERTURA } from './Abertura';
-import Assinatura from './Assinatura';
+import Mergulho from './Mergulho';
 import CaminhoDoMar from './CaminhoDoMar';
 import CarrosselMarcas from './CarrosselMarcas';
 import { LOGOS_MARCAS } from '@/lib/logosMarcas';
@@ -13,13 +13,12 @@ import { PAGINA_ALUGUEL, PAGINA_GUIA, caminhoDoEspaco, perguntasFrequentes, prec
 import { jsonLdLista, jsonLdPerguntas, jsonLdSite } from '@/server/seo/jsonld';
 import { carregarCatalogo, carregarVitrine } from '@/server/seo/vitrine';
 import { registrarVisitaDoGoogle } from '@/server/seo/painel';
-import TextoRolante from './TextoRolante';
+import { FOTOS_MERGULHO, urlFoto } from '@/lib/mergulho';
 
 export const dynamic = 'force-dynamic';
 
-/** Foto de abertura quando nenhum espaço tem capa no catálogo (a mesma do CSS). */
-const IMAGEM_PADRAO =
-  'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=85';
+/** Fotos que a casa da abertura espera antes de sair (as do mergulho, em 512 px). */
+const FOTOS_ABERTURA = FOTOS_MERGULHO.map((f) => urlFoto(f, 512));
 
 /**
  * A vitrine é um Server Component: o calendário das três unidades vem direto da
@@ -42,10 +41,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const [{ calendar, error, catalogo }] = await Promise.all([carregarVitrine(), registrarVisitaDoGoogle('/')]);
   const perguntas = perguntasFrequentes(calendar?.units ?? []);
-  // A foto de abertura é a capa do primeiro espaço com catálogo; sem ela,
-  // fica a imagem genérica do CSS.
-  const capa = catalogo.espacos[0]?.fotos.find((f) => f.capa && f.tipo === 'IMAGE') ?? null;
-
   // Agrupa por endereço: dois locais, três espaços.
   const locations = new Map<string, { url: string | null; units: string[] }>();
   for (const unit of calendar?.units ?? []) {
@@ -59,48 +54,22 @@ export default async function HomePage() {
     <>
       {/* Antes de qualquer coisa aparecer: decide se a casa é construída. */}
       <script dangerouslySetInnerHTML={{ __html: SCRIPT_ABERTURA }} />
-      <Abertura imagem={capa?.url ?? IMAGEM_PADRAO} />
+      <Abertura imagens={FOTOS_ABERTURA} />
     <main>
       <JsonLd
         data={[jsonLdSite(), calendar ? jsonLdLista(calendar.units) : null, jsonLdPerguntas(perguntas)].filter(Boolean)}
       />
-      <nav className="nav">
-        <strong>APT CARNEIROS · FLAT &amp; CASA</strong>
-        <span className="nav-links">
-          {catalogo.espacos.length > 0 && <a href="#espacos">Fotos dos espaços</a>}
-          <Link href={PAGINA_GUIA}>Guia da praia</Link>
-          <a href="#reserva">Consultar datas</a>
-        </span>
-      </nav>
-
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">Aluguel de temporada · Carneiros e São José da Coroa Grande — PE</p>
-          <h1>
-            <Assinatura texto="Flat para alugar na Praia dos Carneiros." />
-          </h1>
-          <p className="tagline">Seu intervalo entre o mar e o tempo.</p>
-          <p className="lead">
-            Três espaços independentes no litoral sul de Pernambuco: o flat na Praia de Carneiros e
-            os dois andares da casa em São José da Coroa Grande, cada um com entrada própria.
-          </p>
-          <a className="button" href="#reserva">
-            <TextoRolante>Ver disponibilidade</TextoRolante>
-          </a>
-        </div>
-        <div
-          aria-label={capa?.descricao ?? 'Área de lazer com piscina'}
-          className="hero-image"
-          role="img"
-          style={
-            capa
-              ? {
-                  backgroundImage: `linear-gradient(145deg, rgba(23,63,69,.05), rgba(23,63,69,.35)), url(${JSON.stringify(capa.url)})`
-                }
-              : undefined
-          }
-        />
-      </section>
+      <Mergulho
+        espacos={calendar?.units.length ?? 3}
+        nav={
+          <nav className="mergulho-nav" aria-label="Principal">
+            {catalogo.espacos.length > 0 && <a href="#espacos">Fotos dos espaços</a>}
+            <Link href={PAGINA_GUIA}>Guia da praia</Link>
+            <a href="#reserva">Consultar datas</a>
+          </nav>
+        }
+        resumo="Flat na Praia de Carneiros e os dois andares da casa em São José da Coroa Grande, cada um com entrada própria."
+      />
 
       <CaminhoDoMar
         checkIn={calendar?.units[0]?.checkInTime.slice(0, 5) ?? null}
@@ -108,7 +77,7 @@ export default async function HomePage() {
         espacos={calendar?.units.length ?? 0}
       />
 
-      <section className="details">
+      <section className="details" id="espacos-lista">
         <div>
           <p className="eyebrow">Os espaços</p>
           <h2>Escolha o tamanho da sua turma.</h2>
