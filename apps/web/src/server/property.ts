@@ -2,6 +2,7 @@ import { query } from './db';
 import { notFound } from './errors';
 import { addDaysIso, todayIso } from './dates';
 import { releaseExpiredHolds } from './inventory';
+import { agendarSincronizacao } from './calendario/airbnb';
 
 export type PropertyRow = {
   id: string;
@@ -119,6 +120,7 @@ export async function unavailableNights(
   range?: { from?: string; to?: string }
 ) {
   await releaseExpiredHolds();
+  agendarSincronizacao();
 
   const from = range?.from ?? todayIso(property.timezone);
   const to = range?.to ?? addDaysIso(from, property.booking_horizon_days);

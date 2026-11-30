@@ -3,6 +3,7 @@ import { secretMatches } from '@/server/auth';
 import { unauthorized } from '@/server/errors';
 import { handle, json } from '@/server/http';
 import { reconcilePendingPayments } from '@/server/payment';
+import { sincronizarTodos } from '@/server/calendario/airbnb';
 import {
   cancelOrphanPayments,
   purgeExpiredSessions,
@@ -34,13 +35,16 @@ export async function GET(request: Request) {
     // Rede de segurança do dinheiro: webhook perdido deixaria a reserva
     // pendente com o valor já na conta, e o varredor de holds a expiraria.
     const reconciled = await reconcilePendingPayments();
+    // Rede de segurança do calendário: relê o Airbnb mesmo sem visitas no site.
+    const airbnb = await sincronizarTodos();
 
     return json({
       holds,
       orphanPayments,
       purgedAttempts,
       purgedSessions,
-      reconciled: { checked: reconciled.checked, settled: reconciled.settled }
+      reconciled: { checked: reconciled.checked, settled: reconciled.settled },
+      airbnb
     });
   });
 }

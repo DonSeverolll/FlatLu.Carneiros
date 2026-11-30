@@ -69,6 +69,10 @@ const MESSAGES: Record<string, string> = {
   DAY_USE_NOT_ALLOWED: 'Este espaço não é alugado por um dia só. Escolha pelo menos uma noite.',
   BLOCK_NOT_FOUND: 'Bloqueio não encontrado.',
   BLOCK_ALREADY_RELEASED: 'Este bloqueio já foi liberado.',
+  BLOCK_FROM_AIRBNB: 'Estas datas vieram do Airbnb. Libere lá; o site acompanha na próxima sincronização.',
+  ICAL_URL_INVALIDA:
+    'Este não é um link de calendário do Airbnb. Copie o link em Calendário › Disponibilidade › Exportar calendário.',
+  ICAL_NAO_RESPONDE: 'O Airbnb não devolveu o calendário por este link. Confira se copiou o link inteiro.',
   BLOCK_BELONGS_TO_RESERVATION:
     'Estas datas estão presas a uma reserva. Cancele a reserva para liberá-las.',
   UNAUTHORIZED: 'Entre na sua conta para continuar.',

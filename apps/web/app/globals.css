@@ -934,3 +934,14 @@ html.assinar .assinatura:not([data-estado]),
   70% { fill-opacity: 0; stroke-dashoffset: 0; }
   100% { fill-opacity: 1; stroke-dashoffset: 0; stroke-width: 0; }
 }
+
+/* Painel do calendário do Airbnb (admin/AirbnbPanel.tsx). */
+.airbnb-panel { margin-top: 24px; }
+.airbnb-grid { display: grid; gap: 32px; grid-template-columns: 1fr 1fr; margin-top: 12px; }
+.airbnb-grid h3 { font-size: 15px; margin: 0 0 8px; }
+.airbnb-ok { color: #1f7a5a; font-weight: 500; }
+.airbnb-link { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 12px; margin: 6px 0 10px; width: 100%; }
+.airbnb-panel .row-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0; }
+.airbnb-panel ul { margin: 6px 0; padding-left: 18px; }
+.airbnb-aviso { min-height: 1.4em; }
+@media (max-width: 760px) { .airbnb-grid { grid-template-columns: 1fr; } }

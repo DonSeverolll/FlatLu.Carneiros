@@ -7,6 +7,7 @@ import { assertBookable, quoteForProperty } from './quote';
 import { depositFor } from './rates';
 import { releaseExpiredHolds } from './inventory';
 import { findProperty } from './property';
+import { sincronizarAntesDeVender } from './calendario/airbnb';
 import { syncLeadFromReservation } from './crm';
 import { attributeLead } from './marketing/attribution';
 
@@ -62,6 +63,10 @@ export async function createReservation(
    */
   const stayQuote = await quoteForProperty(property, input.checkIn, input.checkOut);
   assertBookable(stayQuote);
+
+  // Antes de ocupar a data, o estoque precisa conhecer as reservas recentes do
+  // Airbnb. Se o Airbnb estiver fora do ar, a venda segue com a última leitura.
+  await sincronizarAntesDeVender(property.id);
 
   const amounts = {
     totalCents: stayQuote.totalCents,
