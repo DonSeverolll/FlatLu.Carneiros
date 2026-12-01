@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from 'react';
 import Link from 'next/link';
 import AirbnbPanel from './AirbnbPanel';
+import HorariosPanel from './HorariosPanel';
 import RatePanel from './RatePanel';
 import { api, messageFor } from '@/lib/api';
 
@@ -19,6 +20,10 @@ export type UnitSummary = {
   maxGuests: number;
   pixConfigured: boolean;
   ratePublished: boolean;
+  /** HH:MM */
+  checkIn: string;
+  checkInUntil: string;
+  checkOut: string;
 };
 
 /**
@@ -128,6 +133,17 @@ export default function AdminDashboard({
           ))}
         </div>
       )}
+
+      <HorariosPanel
+        espacos={units.map((u) => ({
+          id: u.id,
+          shortName: u.shortName,
+          color: u.color,
+          checkIn: u.checkIn,
+          checkInUntil: u.checkInUntil,
+          checkOut: u.checkOut
+        }))}
+      />
 
       <section className="panel unit-switch" style={{ borderTopColor: unit.color }}>
         <h2>Escolha o espaço</h2>

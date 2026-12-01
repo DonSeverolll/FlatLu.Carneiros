@@ -1016,3 +1016,22 @@ html.assinar .assinatura:not([data-estado]),
   .mergulho-cartao.reserva em { font-size: 12px; margin-top: 4px; }
   .mergulho-nota { bottom: 4px; }
 }
+
+/* Horários de check-in e check-out de todos os espaços (admin/HorariosPanel.tsx). */
+.horarios-panel { margin-bottom: 24px; }
+.horarios-topo { align-items: baseline; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+.horarios-topo h2 { margin-bottom: 4px; }
+.horarios-tabela { display: grid; gap: 8px; margin-top: 14px; }
+.horarios-linha { align-items: center; display: grid; gap: 12px; grid-template-columns: minmax(140px, 1.2fr) repeat(3, minmax(110px, 1fr)); }
+.horarios-linha.cabecalho { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.horarios-linha label { margin: 0; }
+.horarios-linha input { width: 100%; }
+.horarios-linha input[aria-invalid="true"] { border-color: #c0392b; }
+.horarios-acoes { align-items: center; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+.horarios-acoes p { margin: 0; }
+@media (max-width: 760px) {
+  .horarios-linha.cabecalho { display: none; }
+  .horarios-linha { border-top: 1px solid rgba(23,63,69,.12); grid-template-columns: repeat(3, 1fr); padding-top: 10px; }
+  .horarios-linha strong { grid-column: 1 / -1; }
+  .horarios-linha label .sr-only { all: unset; color: var(--muted); display: block; font-size: 11px; margin-bottom: 4px; }
+}

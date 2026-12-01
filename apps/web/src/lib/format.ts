@@ -166,6 +166,7 @@ export const AUDIT_LABEL: Record<string, string> = {
   GOOGLE_VISITA: 'Robô do Google visitou uma página',
   ACESSOS_ALTERADOS: 'Acessos ao painel alterados',
   AIRBNB_CONECTADO: 'Calendário do Airbnb conectado',
+  HORARIOS_ALTERADOS: 'Horários de check-in e check-out alterados',
   AIRBNB_DESCONECTADO: 'Calendário do Airbnb desconectado',
   AIRBNB_LINK_TROCADO: 'Link do calendário para o Airbnb trocado',
   AIRBNB_CONFLITO: 'Datas vendidas no site e no Airbnb'
