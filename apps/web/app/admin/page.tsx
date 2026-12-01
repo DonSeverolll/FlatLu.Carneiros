@@ -57,7 +57,10 @@ export default async function AdminPage() {
           minNights: unit.minNights,
           maxGuests: unit.maxGuests,
           pixConfigured: unit.pixConfigured,
-          ratePublished: unit.ratePublished
+          ratePublished: unit.ratePublished,
+          checkIn: unit.checkInTime.slice(0, 5),
+          checkInUntil: unit.checkInUntil.slice(0, 5),
+          checkOut: unit.checkOutTime.slice(0, 5)
         }))}
       />
     );
