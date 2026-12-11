@@ -134,6 +134,21 @@ hóspede para `/conta`.
 Cadastro público sempre cria `CUSTOMER` — não existe caminho pela web para
 virar administrador.
 
+### Conta Dev (modo Dev do painel)
+
+Só uma conta é Dev: ela vê todas as ferramentas e é a única que libera ou
+bloqueia ferramentas para os outros administradores. Para escolher a conta e
+trocar a senha dela (a conta precisa já existir como administrador):
+
+```bash
+DEV_CONTA="Alejandro Ti" DEV_PASSWORD='senha-nova' npm run dev:definir
+```
+
+`DEV_CONTA` aceita usuário, e-mail ou nome completo. Qualquer outra conta perde
+o modo Dev, a senha vira hash Argon2id (mínimo de 12 caracteres) e as sessões
+abertas dessas contas são encerradas. Sem `DEV_PASSWORD`, só o modo Dev muda.
+A senha fica só no comando: não coloque em arquivo versionado.
+
 ### Provisionar os administradores
 
 Preencha no ambiente (nunca no código) e rode:
