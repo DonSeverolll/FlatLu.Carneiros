@@ -147,7 +147,9 @@ DEV_CONTA="Alejandro Ti" DEV_PASSWORD='senha-nova' npm run dev:definir
 `DEV_CONTA` aceita usuário, e-mail ou nome completo. Qualquer outra conta perde
 o modo Dev, a senha vira hash Argon2id (mínimo de 12 caracteres) e as sessões
 abertas dessas contas são encerradas. Sem `DEV_PASSWORD`, só o modo Dev muda.
-A senha fica só no comando: não coloque em arquivo versionado.
+Também dá para preencher `DEV_CONTA` e `DEV_PASSWORD` no `apps/web/.env.local`
+(bloco "só para scripts" do modelo) e rodar só `npm run dev:definir`. A senha
+nunca vai para arquivo versionado; apague-a do `.env.local` depois de usar.
 
 ### Provisionar os administradores
 
